@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "student": "P76141063",
+ "email": "P76141063@gs.ncku.edu.tw",
+ "head": "653718156fb8dfc081a275d377bd9b9e45a8392e",
+ "base": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "02d3815fe67fc2c01d358904e321a6bae7ed094ba1a9607dbf1d78a4dffa2af2",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+   "line": 220,
+   "exercise": "1.10",
+   "quote": "        r.mem.bits.bytes := memory.io.access_bytes",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Because I want to save how many bytes this time will be accssed. If I directly use 1, 2 or 4 bytes, it will have error. Because there are instructions that accesses different number of bytes data."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 81,
+   "exercise": "1.5",
+   "quote": "    lane_data(i) := rs2_bytes(index)",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Because store need to write from the lowest byte and if offset is not equal to 0, it should be counted as index = i - offset."
+  }
+ ],
+ "answered_at": "2026-12-26T15:43:05+0800"
+}
