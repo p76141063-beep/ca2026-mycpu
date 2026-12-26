@@ -1,0 +1,31 @@
+{
+ "schema": 2,
+ "student": "P76141063",
+ "email": "P76141063@gs.ncku.edu.tw",
+ "head": "dca78c56952edc4f9385d8bee5093a2f84b23f7e",
+ "base": "8a0de61a0951ede570a6d979a9296455f0482811",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-enc/routines.S"
+ ],
+ "change_sha256": "e5de033411c682ed37e2d477a4a70446f7f29332b038809a7b84718a8038ee19",
+ "questions": [
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 19,
+   "exercise": null,
+   "quote": "    slli    a4, a4, 20",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "In quiz_mk_i, this instruction reads a4 and writes the shifted result back to a4. It shifts the immediate left by 20 bits to place it in bits 31 to 20 of the instruction. Since a4 is a caller-saved register, the routine does not need to restore its original value. However, it must save s0 to s11 and sp."
+  },
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 34,
+   "exercise": null,
+   "quote": "    andi    t1, a3, 31",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "In quiz_mk_s, this instruction reads a3 and writes the result to t1. It uses 31 as a mask to extract the lowest five bits of the immediate. The next instruction shifts these bits left by seven positions. Both a3 and t1 are caller-saved registers, so the routine does not need to restore their original values. However, it should save s0 to s11 and sp."
+  }
+ ],
+ "answered_at": "2026-12-26T18:24:37+0800"
+}
