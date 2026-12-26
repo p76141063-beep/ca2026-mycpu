@@ -1,0 +1,31 @@
+{
+ "schema": 2,
+ "student": "P76141063",
+ "email": "P76141063@gs.ncku.edu.tw",
+ "head": "380b8cc606a6763ab696cf714f7bd7fda60ee8b9",
+ "base": "653718156fb8dfc081a275d377bd9b9e45a8392e",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-arith/routines.S"
+ ],
+ "change_sha256": "fd6f6186f9685d696ca04ef925845a167d0f6c2dd449a5e4726a41538fb42acb",
+ "questions": [
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 149,
+   "exercise": null,
+   "quote": "    bnez    t1, .Lclz8",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "This instruction reads t1 and x0. It does not write any register. t1 is caller-saved register so it doesn't need to recover t1's original value but it needs to save the value of s0 to s11 and sp. it determin weather t1 is zero and if it is not zero, it will branch to .Lclz8."
+  },
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 81,
+   "exercise": null,
+   "quote": ".Ludiv_align:",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "It is a label. If it only remove the label, it will not connect with the code and yeild error. Otherwise, remove all the session of .Ludiv_align, it will cost fewer cycles but the result will be not correct."
+  }
+ ],
+ "answered_at": "2026-12-26T17:21:49+0800"
+}
