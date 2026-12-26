@@ -1,0 +1,31 @@
+{
+ "schema": 2,
+ "student": "P76141063",
+ "email": "P76141063@gs.ncku.edu.tw",
+ "head": "a56600dfd964d1c728258dc9abd84dd4a8baf880",
+ "base": "380b8cc606a6763ab696cf714f7bd7fda60ee8b9",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "898fde13939fbe61fb631a52aa9aa7eb3132e1fb87e49929a9528f975d6d2213",
+ "questions": [
+  {
+   "file": "software/programs/quiz-sine/routines.S",
+   "line": 58,
+   "exercise": null,
+   "quote": "    beqz    t1, .Lmulq15_bit2",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "Your answer (end with a line that holds only a dot):\nThis instruction is used to determine whether t1 is zero. If bit1 of a1 is zero, jump to .Lmulq15_bit2 . If remove the instruction, it will execute plus everytime. Moreover, in T1 if bit1 is 1, it can execute one less instruction. but if bit1 is zero, it will cost same cycles and may go wrong."
+  },
+  {
+   "file": "software/programs/quiz-sine/routines.S",
+   "line": 18,
+   "exercise": null,
+   "quote": "    srli    t0, a0, 16",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "In quiz_f32_to_bf16, this instruction logically shifts a0 right by 16 bits and stores the result in t0.The next instruction extracts bit 16 of the original a0. This bit and the rounding bias stored in t1 are used for rounding. If I remove this instruction, each call will take one fewer cycle, but the previous value of t0 may cause rounding errors."
+  }
+ ],
+ "answered_at": "2026-12-26T17:45:18+0800"
+}
