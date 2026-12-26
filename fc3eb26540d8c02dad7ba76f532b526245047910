@@ -1,0 +1,39 @@
+{
+ "schema": 2,
+ "student": "P76141063",
+ "email": "P76141063@gs.ncku.edu.tw",
+ "head": "fc3eb26540d8c02dad7ba76f532b526245047910",
+ "base": "0792c4a0d5b2e85cd794c8de2178a7913c91660b",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "ae1cf0d957788fba9cc3ff617654fea18b33a0ebd0ef75b0bc472c1023bb52da",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+   "line": 129,
+   "exercise": "5.1",
+   "quote": "  val resp = Mux(is_write, io.axi.b.bits.resp, io.axi.r.bits.resp)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For a failed write (`is_write = true`, `b.resp = 2'b11`, `r.resp = 2'b00`), it picks `b.resp` (`2'b11`), setting `error` to `true`. If wrong, write errors get masked and `SocSpec` unmapped-address fault tests fail."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 521,
+   "exercise": "4.3",
+   "quote": "  flush.io.redirect       := ex_redirect",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "We use `ex_redirect` instead of raw `ex_taken` because `ex_redirect` is gated by `ex.valid && ex_done && mem_free && !(trap || mret_commit)`. Using `ex_taken` would flush ID/EX prematurely while EX is still stalled or when MEM has a trap/mret, dropping valid instructions or breaking precise traps."
+  }
+ ],
+ "answered_at": "2026-12-26T22:13:09+0800"
+}
