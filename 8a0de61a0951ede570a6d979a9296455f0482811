@@ -1,0 +1,31 @@
+{
+ "schema": 2,
+ "student": "P76141063",
+ "email": "P76141063@gs.ncku.edu.tw",
+ "head": "8a0de61a0951ede570a6d979a9296455f0482811",
+ "base": "a56600dfd964d1c728258dc9abd84dd4a8baf880",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-nn/routines.S"
+ ],
+ "change_sha256": "7c030f5d3947e541e2decef24cd55248510b91ef7ec3aca03d6a7664789a340d",
+ "questions": [
+  {
+   "file": "software/programs/quiz-nn/routines.S",
+   "line": 117,
+   "exercise": null,
+   "quote": "            slli    t0, a0, net_bit",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "This instruction reads a0 and writes the result to t0. It shifts a0 left by net_bit positions to calculate the partial product in NET_MUL. The next instruction adds this result to t1. Since t0 is a caller-saved register, the routine does not need to restore its original value. However, quiz_net must preserve s0 to s11 and restore sp before returning."
+  },
+  {
+   "file": "software/programs/quiz-nn/routines.S",
+   "line": 120,
+   "exercise": null,
+   "quote": "            .set    net_bit, net_bit+1",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "This directive increases net_bit by one during assembly, so each repetition of NET_MUL processes the next bit of a1. It does not consume CPU cycles because it is evaluated by the assembler. Without it, net_bit would remain zero, and every repetition would process the same bit, producing an incorrect multiplication result. The actual cycle count could increase or decrease depending on the branch outcomes."
+  }
+ ],
+ "answered_at": "2026-12-26T18:11:06+0800"
+}
