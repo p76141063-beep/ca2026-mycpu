@@ -84,7 +84,42 @@ class Fetch(resetPc: Long, depth: Int) extends Module {
   // response port, and after a redirect exactly the responses of the requests accepted up to and
   // including that cycle are dropped, whenever they arrive. Responses come in the order of the
   // requests (handout §T4.6; bootcamp 2.6 for `Decoupled`).
-  ?
+  val accept    = req.fire
+  val gotResp   = resp.valid
+  val dropThis  = gotResp && (dropping =/= 0.U)
+  val keepValid = gotResp && !dropThis && !flush
+
+  // 不能依賴 resp.valid（避免 combinational loop），只看目前狀態
+  // 目前已發出未回來 + 已經在 queue 裡的數量，必須小於 depth
+  req.valid := !flush && (outstanding +& queue.io.count < depth.U)
+
+  // 這一拍的 response 是否要塞進 queue
+  keep := keepValid
+
+  // 計算這一拍結束後的 in-flight 數量
+  in_flight := outstanding + accept.asUInt - gotResp.asUInt
+
+  // 更新 outstanding 與 dropping
+  outstanding := in_flight
+  when(flush) {
+    // Redirect 發生時，所有「還在飛」的 request（含這一拍剛發出去、還沒被這拍的 resp 消掉的）都要丟掉
+    dropping := in_flight
+  }.elsewhen(dropThis) {
+    dropping := dropping - 1.U
+  }
+
+  // 更新 pc 與 expected_pc
+  when(flush) {
+    pc          := io.redirect.bits
+    expected_pc := io.redirect.bits
+  }.otherwise {
+    when(accept) {
+      pc := pc + 4.U
+    }
+    when(keep) {
+      expected_pc := expected_pc + 4.U
+    }
+  }
 
   queue.io.enq.valid      := keep
   queue.io.enq.bits.pc    := expected_pc
